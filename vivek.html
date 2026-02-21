@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vivek Srivastava - Automation Engineer specializing in n8n, Python AI Solutions, and Workflow Automation.">
+    <meta name="keywords" content="Automation Engineer, Python Developer, n8n Expert, AI Integration, Resume">
+    <meta name="author" content="Vivek Srivastava">
+    <title>Vivek Srivastava | Automation Engineer Resume</title>
+
+    <!-- Libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        /* --- Root Variables for White Theme --- */
+        
+         :root {
+            --bg-body: #f0f2f5;
+            --bg-sidebar: #ffffff;
+            --bg-main: #ffffff;
+            --text-primary: #1a1a1a;
+            --text-secondary: #555555;
+            --text-muted: #888888;
+            --accent-blue: #0066cc;
+            --accent-green: #00a67d;
+            --accent-purple: #6366f1;
+            --border-color: #e6e6e6;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+        /* --- Layout Structure --- */
+        
+        .main-wrapper {
+            display: flex;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            gap: 30px;
+        }
+        /* --- Sidebar (Left) --- */
+        
+        .sidebar {
+            width: 320px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+            background: var(--bg-sidebar);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+        
+        .profile-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+        }
+        /* Initials Avatar Styling */
+        
+        .profile-initials {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+            color: white;
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+        }
+        
+        .profile-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+        
+        .profile-role {
+            font-size: 0.95rem;
+            color: var(--accent-blue);
+            font-weight: 600;
+            background: rgba(0, 102, 204, 0.1);
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        /* Contact Info */
+        
+        .contact-section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title-sm {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        
+        .contact-item i {
+            width: 35px;
+            height: 35px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            color: var(--accent-blue);
+            font-size: 0.9rem;
+        }
+        
+        .contact-item:hover {
+            color: var(--accent-blue);
+        }
+        /* Skills Section */
+        
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .skill-tag {
+            padding: 6px 12px;
+            background: #f0f4ff;
+            color: var(--accent-blue);
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .skill-tag.python {
+            background: #e6f7f1;
+            color: var(--accent-green);
+        }
+        
+        .skill-tag.n8n {
+            background: #fff0f0;
+            color: #ff5677;
+        }
+        /* Download Button */
+        
+        .btn-download {
+            width: 100%;
+            padding: 12px;
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+        
+        .btn-download:hover {
+            background: #0052a3;
+            transform: translateY(-2px);
+        }
+        /* --- Main Content (Right) --- */
+        
+        .content-area {
+            flex-grow: 1;
+            background: var(--bg-main);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+        
+        .section-block {
+            margin-bottom: 40px;
+        }
+        
+        .section-heading {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--bg-body);
+            padding-bottom: 10px;
+        }
+        
+        .section-heading i {
+            font-size: 1.2rem;
+            color: white;
+            background: var(--accent-blue);
+            width: 35px;
+            height: 35px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        .section-heading h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        /* Summary */
+        
+        .summary-text {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            border-left: 3px solid var(--accent-green);
+            padding-left: 15px;
+        }
+        /* Experience Timeline */
+        
+        .timeline {
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 5px;
+            bottom: 0;
+            width: 2px;
+            background: var(--border-color);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 8px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+            border: 2px solid white;
+        }
+        
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .item-title {
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+        
+        .item-company {
+            color: var(--accent-blue);
+            font-weight: 500;
+        }
+        
+        .item-date {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            background: #f5f5f5;
+            padding: 4px 10px;
+            border-radius: 4px;
+        }
+        
+        .item-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 8px;
+        }
+        
+        .item-desc ul {
+            margin-left: 15px;
+            margin-top: 5px;
+        }
+        /* Project Cards */
+        
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .project-card {
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .project-card:hover {
+            border-color: var(--accent-blue);
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-3px);
+        }
+        
+        .project-icon {
+            width: 40px;
+            height: 40px;
+            background: #f0f4ff;
+            color: var(--accent-blue);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .project-card h3 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+        
+        .project-card p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        
+        .tech-badge {
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        
+        .tech-badge.py {
+            background: #e6f7f1;
+            color: #00a67d;
+        }
+        
+        .tech-badge.n8n {
+            background: #fff0f0;
+            color: #ff5677;
+        }
+        
+        .tech-badge.js {
+            background: #fff8e6;
+            color: #e6a700;
+        }
+        /* Education & Certs */
+        
+        .edu-card {
+            background: #f9fafb;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 3px solid var(--accent-purple);
+        }
+        
+        .edu-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        
+        .edu-sub {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        
+        .edu-date {
+            float: right;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        /* Responsive */
+        
+        @media (max-width: 900px) {
+            .main-wrapper {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                position: relative;
+                top: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-wrapper" id="resume-area">
+
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+            <div class="profile-header">
+                <!-- Image removed, using Initials -->
+                <div class="profile-initials">VS</div>
+                <h1 class="profile-name">Vivek Srivastava</h1>
+                <span class="profile-role">Automation Engineer</span>
+            </div>
+
+            <div class="contact-section">
+                <h3 class="section-title-sm">Contact</h3>
+                <a href="tel:+917851804530" class="contact-item">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>+91 7851804530</span>
+                </a>
+                <a href="mailto:shikharsrivastava3359@gmail.com" class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>shikharsrivastava3359@gmail.com</span>
+                </a>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Fatehpur, Uttar Pradesh</span>
+                </div>
+                <a href="https://linkedin.com/in/vivek-srivastava-121998248" class="contact-item" target="_blank">
+                    <i class="fab fa-linkedin"></i>
+                    <span>LinkedIn Profile</span>
+                </a>
+                <a href="https://github.com/vivek1234663" class="contact-item" target="_blank">
+                    <i class="fab fa-github"></i>
+                    <span>GitHub Profile</span>
+                </a>
+            </div>
+
+            <div class="skills-section">
+                <h3 class="section-title-sm">Technical Skills</h3>
+                <div class="skills-list">
+                    <span class="skill-tag n8n">n8n</span>
+                    <span class="skill-tag python">Python</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">Node.js</span>
+                    <span class="skill-tag">OpenAI API</span>
+                    <span class="skill-tag">REST APIs</span>
+                    <span class="skill-tag">SQL</span>
+                    <span class="skill-tag">MongoDB</span>
+                    <span class="skill-tag">Docker</span>
+                    <span class="skill-tag">Webhooks</span>
+                </div>
+            </div>
+
+            <button class="btn-download" onclick="downloadResume()">
+                <i class="fas fa-file-download"></i> Download CV
+            </button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content-area">
+
+            <!-- Summary -->
+            <section class="section-block">
+                <div class="section-heading">
+                    <i class="fas fa-user-tie"></i>
+                    <h2>Professional Summary</h2>
+                </div>
+                <p class="summary-text">
+                    Innovative Automation Engineer & Software Developer with expertise in Python and n8n workflows. Specialized in deploying AI-driven solutions, including AI Calling Systems and Real-time Data Processing pipelines. Proven ability to integrate LLMs with business
+                    tools to optimize operations, reduce manual overhead, and ensure compliance through intelligent automation.
+                </p>
+            </section>
+
+            <!-- Experience -->
+            <section class="section-block">
+                <div class="section-heading">
+                    <i class="fas fa-briefcase"></i>
+                    <h2>Work Experience</h2>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="item-header">
+                            <div>
+                                <div class="item-title">Automation Engineer</div>
+                                <div class="item-company">Ocube Services Ltd., Noida</div>
+                            </div>
+                            <span class="item-date">Aug 2024 – Jan 2025</span>
+                        </div>
+                        <div class="item-desc">
+                            <ul>
+                                <li><strong>AI Calling Implementation:</strong> Engineered AI-driven calling systems using Python to automate customer support verification.</li>
+                                <li><strong>Workflow Automation:</strong> Designed scalable n8n workflows for CRM synchronization and data migration.</li>
+                                <li><strong>API & Webhooks:</strong> Integrated REST/SOAP APIs and set up real-time Webhook listeners.</li>
+                                <li><strong>Optimization:</strong> Reduced automation execution time by 20% through script optimization.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects -->
+            <section class="section-block">
+                <div class="section-heading">
+                    <i class="fas fa-project-diagram"></i>
+                    <h2>Key Projects</h2>
+                </div>
+                <div class="project-grid">
+
+                    <!-- n8n Project 1 -->
+                    <div class="project-card">
+                        <div class="project-icon"><i class="fas fa-headset"></i></div>
+                        <h3>Call Audit Agent</h3>
+                        <p>Built an n8n automation using OpenAI (GPT-4) to analyze call transcripts for compliance, reducing manual audit time by 70%.</p>
+                        <div class="tech-stack">
+                            <span class="tech-badge n8n">n8n</span>
+                            <span class="tech-badge py">OpenAI</span>
+                            <span class="tech-badge js">JS Logic</span>
+                        </div>
+                    </div>
+
+                    <!-- n8n Project 2 -->
+                    <div class="project-card">
+                        <div class="project-icon"><i class="fas fa-funnel-dollar"></i></div>
+                        <h3>Lead Gen Automation</h3>
+                        <p>Automated lead capturing from webhooks to CRM (Salesforce/HubSpot), enriching data using Clearbit API before entry.</p>
+                        <div class="tech-stack">
+                            <span class="tech-badge n8n">n8n</span>
+                            <span class="tech-badge">REST API</span>
+                            <span class="tech-badge">CRM</span>
+                        </div>
+                    </div>
+
+                    <!-- n8n Project 3 -->
+                    <div class="project-card">
+                        <div class="project-icon"><i class="fas fa-boxes"></i></div>
+                        <h3>Inventory Sync System</h3>
+                        <p>Real-time inventory sync between Shopify and local database using n8n webhooks to prevent overselling.</p>
+                        <div class="tech-stack">
+                            <span class="tech-badge n8n">n8n</span>
+                            <span class="tech-badge">Shopify API</span>
+                            <span class="tech-badge">SQL</span>
+                        </div>
+                    </div>
+
+                    <!-- Python Project 1 -->
+                    <div class="project-card">
+                        <div class="project-icon"><i class="fas fa-spider"></i></div>
+                        <h3>Data Scraping Pipeline</h3>
+                        <p>Developed a Python script using BeautifulSoup and Pandas to scrape e-commerce data and store structured JSON in MongoDB.</p>
+                        <div class="tech-stack">
+                            <span class="tech-badge py">Python</span>
+                            <span class="tech-badge">Pandas</span>
+                            <span class="tech-badge">MongoDB</span>
+                        </div>
+                    </div>
+
+                    <!-- Python Project 2 -->
+                    <div class="project-card">
+                        <div class="project-icon"><i class="fas fa-folder-open"></i></div>
+                        <h3>Automated File Manager</h3>
+                        <p>A Python utility to organize local directories by sorting files into folders based on extension and date modification.</p>
+                        <div class="tech-stack">
+                            <span class="tech-badge py">Python</span>
+                            <span class="tech-badge">OS Module</span>
+                            <span class="tech-badge">Automation</span>
+                        </div>
+                    </div>
+
+                    <!-- Python Project 3 (Existing) -->
+                    <div class="project-card">
+                        <div class="project-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h3>AI Scam Detection</h3>
+                        <p>Real-time fraud message detection system using Python and LLMs for pattern recognition with Slack alerts.</p>
+                        <div class="tech-stack">
+                            <span class="tech-badge py">Python</span>
+                            <span class="tech-badge">LLM</span>
+                            <span class="tech-badge">Slack API</span>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Education -->
+            <section class="section-block">
+                <div class="section-heading">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h2>Education</h2>
+                </div>
+                <div class="edu-card">
+                    <span class="edu-date">2023 - 2025</span>
+                    <div class="edu-title">Master of Computer Applications (MCA)</div>
+                    <div class="edu-sub">Dr. A.P.J. Abdul Kalam Technical University, Lucknow</div>
+                </div>
+                <div class="edu-card">
+                    <span class="edu-date">2019 - 2022</span>
+                    <div class="edu-title">Bachelor of Computer Applications (BCA)</div>
+                    <div class="edu-sub">Chatrapati Shahu Ji Maharaj University, Kanpur</div>
+                </div>
+            </section>
+
+            <!-- Certifications -->
+            <section class="section-block" style="margin-bottom: 0;">
+                <div class="section-heading">
+                    <i class="fas fa-certificate"></i>
+                    <h2>Certifications</h2>
+                </div>
+                <ul style="margin-left: 20px; color: var(--text-secondary); font-size: 0.9rem;">
+                    <li>Professional Python Programming</li>
+                    <li>Web Designing Specialist</li>
+                    <li>Introduction to HTML, CSS, and JavaScript</li>
+                </ul>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        function downloadResume() {
+            const element = document.getElementById('resume-area');
+
+            // Hide button during download
+            const btn = document.querySelector('.btn-download');
+            btn.style.display = 'none';
+
+            const opt = {
+                margin: 0,
+                filename: 'Vivek_Srivastava_Resume.pdf',
+                image: {
+                    type: 'jpeg',
+                    quality: 0.98
+                },
+                html2canvas: {
+                    scale: 2,
+                    useCORS: true
+                },
+                jsPDF: {
+                    unit: 'mm',
+                    format: 'a4',
+                    orientation: 'portrait'
+                }
+            };
+
+            html2pdf().set(opt).from(element).save().then(() => {
+                // Show button again
+                btn.style.display = 'flex';
+            });
+        }
+    </script>
+</body>
+
+</html>
